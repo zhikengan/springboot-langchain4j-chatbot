@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<link
+			rel="icon"
+			type="image/svg+xml"
+			href="/vite.svg"
+		/>
+		<link
+			rel="stylesheet"
+			href="node_modules/bootstrap/dist/css/bootstrap.min.css"
+		/>
+		<link
+			rel="stylesheet"
+			href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css"
+		/>
+
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0"
+		/>
+		<title>Chatbot App</title>
+	</head>
+	<body class="bg-light">
+		<div class="container d-flex flex-column vh-100 py-3">
+			<header class="text-center mb-3">
+				<h1>AI Chat</h1>
+				<p class="text-muted">
+					Connected to a real-time streaming SSE endpoint.
+				</p>
+			</header>
+
+			<main
+				id="chat-container"
+				class="flex-grow-1 p-3 bg-white rounded shadow-sm mb-3"
+			>
+				<!-- Chat messages will be appended here -->
+				<div class="message bot">
+					<div class="message-content">
+						<p>Hello! How can I help you today?</p>
+					</div>
+				</div>
+			</main>
+
+			<footer class="mt-auto">
+				<form
+					id="chat-form"
+					class="d-flex"
+				>
+					<input
+						type="text"
+						id="message-input"
+						class="form-control form-control-lg"
+						placeholder="Type your message..."
+						autocomplete="off"
+						autofocus
+					/>
+					<button
+						type="submit"
+						class="btn btn-primary btn-lg ms-2"
+						id="send-button"
+					>
+						<i class="bi bi-send-fill"></i>
+						<div
+							class="spinner-border spinner-border-sm text-light d-none"
+							role="status"
+						>
+							<span class="visually-hidden">Loading...</span>
+						</div>
+					</button>
+				</form>
+			</footer>
+		</div>
+
+		<script src="node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
+		<script
+			type="module"
+			src="/src/main.js"
+		></script>
+	</body>
+</html>
